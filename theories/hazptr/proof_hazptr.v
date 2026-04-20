@@ -70,6 +70,18 @@ Definition CC γtok γinfo γptrs γU γR γV info sbvmap slist : iProp :=
       | _,_ => stok γtok i si
       end
   .
+  
+(* Locate "k ↦p[ γ ] dq a".
+Locate "k1k2 ↦p2[ γ ] dq a".
+Locate "E ↦P[ γ ] dq a".
+Locate "E1E2 ↦P2[ γ ] dq a".
+
+Search (ghost_vars _ _ _ _).
+Search (ghost_vars2 _ _ _ _).
+
+Search ((_ ↦p[_]{ _ } _)%I).
+Search ((_ ↦p2[_]{ _ } _)%I).
+Locate stok. *)
 
 Definition CU γtok γinfo γptrs γU γR γV info sbvmap slist : iProp :=
   [∗ map] i ↦ info_i ∈ info, ∃ (U R : bool),
